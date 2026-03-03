@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: student-staff-portal
+    env: python
+    # the requirements file lives at the project root, not in a `backend` subfolder
+    # include a quick directory listing to make build logs clearer
+    buildCommand: pwd && ls -la && pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn app:app -b 0.0.0.0:$PORT
+    # no rootDir specified – service will default to repository root, which contains requirements.txt
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////tmp/portal.db

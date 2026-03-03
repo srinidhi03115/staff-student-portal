@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subjects - College Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .subject-hero {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .filter-section {
+      background: rgba(255,255,255,0.95);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .filter-content {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .filter-group {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .filter-group label {
+      display: block;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    
+    .filter-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #667eea;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+    
+    .filter-group select:hover {
+      border-color: #764ba2;
+    }
+    
+    .filter-group select:focus {
+      outline: none;
+      border-color: #764ba2;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .clear-filter {
+      padding: 12px 20px;
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-self: flex-end;
+    }
+    
+    .clear-filter:hover {
+      background: #c0392b;
+      transform: translateY(-2px);
+    }
+    
+    .department-section {
+      margin-bottom: 3rem;
+    }
+    
+    .department-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 4px solid #667eea;
+    }
+    
+    .department-header h3 {
+      color: #2c3e50;
+      margin: 0;
+      flex: 1;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .subject-count {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      min-width: 60px;
+      text-align: center;
+    }
+    
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.8rem;
+    }
+    
+    .subject-card {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border-top: 5px solid #667eea;
+      border-left: 3px solid rgba(102, 126, 234, 0.5);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .subject-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      border-top-color: #764ba2;
+    }
+    
+    .subject-code {
+      font-size: 0.75rem;
+      color: #667eea;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    
+    .subject-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+    
+    .subject-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .detail-box {
+      background: rgba(255,255,255,0.8);
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+    
+    .detail-label {
+      font-size: 0.7rem;
+      color: #666;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    
+    .detail-value {
+      font-size: 1.2rem;
+      color: #667eea;
+      font-weight: 700;
+    }
+    
+    .staff-section {
+      margin-bottom: 1.5rem;
+    }
+    
+    .staff-section h4 {
+      color: #2c3e50;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .staff-selector {
+      position: relative;
+    }
+    
+    .staff-selector select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      transition: all 0.3s ease;
+      background: #fff;
+      color: #2c3e50;
+      font-weight: 500;
+    }
+    
+    .staff-selector select:hover {
+      border-color: #667eea;
+    }
+    
+    .staff-selector select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+    
+    .staff-experience {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 0.5rem;
+      padding: 8px;
+      background: rgba(102, 126, 234, 0.05);
+      border-radius: 4px;
+      border-left: 3px solid #667eea;
+    }
+    
+    .enroll-button {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.9rem;
+    }
+    
+    .enroll-button:hover:not(.enrolled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(102, 126, 234, 0.6);
+    }
+    
+    .enroll-button.enrolled {
+      background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+      cursor: default;
+    }
+    
+    .no-subjects {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: #999;
+      font-size: 1.1rem;
+    }
+    
+    body.dark .filter-section {
+      background: rgba(42, 42, 74, 0.95);
+    }
+    
+    body.dark .filter-group label {
+      color: #ecf0f1;
+    }
+    
+    body.dark .filter-group select {
+      background: #2a2a4a;
+      color: #ecf0f1;
+      border-color: #667eea;
+    }
+    
+    body.dark .department-header h3 {
+      color: #ecf0f1;
+    }
+    
+    body.dark .subject-card {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+    }
+    
+    body.dark .subject-code {
+      color: #9db8ff;
+    }
+    
+    body.dark .subject-name {
+      color: #ecf0f1;
+    }
+    
+    body.dark .detail-box {
+      background: rgba(50, 50, 80, 0.7);
+      border-color: rgba(102, 126, 234, 0.3);
+    }
+    
+    body.dark .detail-value {
+      color: #9db8ff;
+    }
+    
+    body.dark .staff-section h4 {
+      color: #ecf0f1;
+    }
+    
+    body.dark .staff-selector select {
+      background: #2a2a4a;
+      color: #ecf0f1;
+      border-color: #444;
+    }
+    
+    body.dark .staff-experience {
+      background: rgba(102, 126, 234, 0.1);
+      color: #9db8ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎓 Student–Staff Portal</h1>
+    <nav>
+      <a href="index.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="staff_profiles.html">Staff Profiles</a>
+      <a href="notes.html">Notes</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="#" id="modeToggle">🌙</a>
+      <a href="#" id="logoutLink" style="display:none;">Logout</a>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <div class="subject-hero">
+      <h2>📚 Anna University Subjects</h2>
+      <p>Choose your department and enroll in courses with experienced instructors</p>
+    </div>
+    
+    <!-- Department Filter -->
+    <div class="filter-section">
+      <div class="filter-content">
+        <div class="filter-group">
+          <label for="deptFilter">Filter by Department:</label>
+          <select id="deptFilter">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <button class="clear-filter" onclick="clearDepartmentFilter()">Clear Filter</button>
+      </div>
+    </div>
+    
+    <div id="subjectList"></div>
+  </div>
+  
+  <footer>&copy; 2026 College Portal. All Rights Reserved.</footer>
+  
+  <script>
+    if(!localStorage.getItem('student_id')){
+      alert('Please login to select subjects');
+      window.location.href='index.html';
+    }
+  </script>
+  <script src="app.js"></script>
+  <script>
+    // Initialize department filter on page load
+    document.addEventListener('DOMContentLoaded', initDepartmentFilter);
+    
+    function initDepartmentFilter() {
+      fetch('http://127.0.0.1:5000/departments')
+        .then(r => r.json())
+        .then(depts => {
+          const deptSelect = document.getElementById('deptFilter');
+          depts.forEach(dept => {
+            const opt = document.createElement('option');
+            opt.value = dept;
+            opt.textContent = dept;
+            deptSelect.appendChild(opt);
+          });
+          deptSelect.addEventListener('change', filterByDepartment);
+        });
+      
+      loadSubjects();
+    }
+    
+    function filterByDepartment() {
+      const selectedDept = document.getElementById('deptFilter').value;
+      localStorage.setItem('selectedDepartment', selectedDept);
+      loadSubjects();
+    }
+    
+    function clearDepartmentFilter() {
+      document.getElementById('deptFilter').value = '';
+      localStorage.removeItem('selectedDepartment');
+      loadSubjects();
+    }
+    
+    function loadSubjects() {
+      const selectedDept = localStorage.getItem('selectedDepartment') || '';
+      const url = selectedDept 
+        ? `http://127.0.0.1:5000/subjects?department=${encodeURIComponent(selectedDept)}`
+        : 'http://127.0.0.1:5000/subjects';
+      
+      fetch(url)
+        .then(r => r.json())
+        .then(subjects => {
+          const list = document.getElementById('subjectList');
+          list.innerHTML = '';
+          
+          const groupedByDept = {};
+          subjects.forEach(s => {
+            if (!groupedByDept[s.department]) {
+              groupedByDept[s.department] = [];
+            }
+            groupedByDept[s.department].push(s);
+          });
+          
+          Object.keys(groupedByDept).sort().forEach(dept => {
+            const deptDiv = document.createElement('div');
+            deptDiv.className = 'department-section';
+            
+            const header = document.createElement('div');
+            header.className = 'department-header';
+            header.innerHTML = `
+              <h3>${dept}</h3>
+              <div class="subject-count">${groupedByDept[dept].length}</div>
+            `;
+            deptDiv.appendChild(header);
+            
+            const grid = document.createElement('div');
+            grid.className = 'subject-grid';
+            
+            groupedByDept[dept].forEach(subject => {
+              const card = createSubjectCard(subject);
+              grid.appendChild(card);
+            });
+            
+            deptDiv.appendChild(grid);
+            list.appendChild(deptDiv);
+          });
+        });
+    }
+    
+    function createSubjectCard(subject) {
+      const card = document.createElement('div');
+      card.className = 'subject-card';
+      
+      const codeMatch = subject.name.match(/^([A-Z]+\d+):/);
+      const code = codeMatch ? codeMatch[1] : '';
+      const title = subject.name.replace(/^[A-Z]+\d+:\s*/, '');
+      
+      card.innerHTML = `
+        <div class="subject-code">${code}</div>
+        <div class="subject-name">${title}</div>
+        
+        <div class="subject-details">
+          <div class="detail-box">
+            <div class="detail-label">Department</div>
+            <div class="detail-value">${subject.department.substring(0, 3)}</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Credits</div>
+            <div class="detail-value">${subject.credits}</div>
+          </div>
+        </div>
+        
+        <div class="staff-section">
+          <h4>👨‍🏫 Select Instructor</h4>
+          <div class="staff-selector">
+            <select class="staff-select-${subject.id}" data-subject-id="${subject.id}">
+              <option value="">Choose an instructor...</option>
+            </select>
+            <div class="staff-experience" id="exp-${subject.id}"></div>
+          </div>
+        </div>
+        
+        <button class="enroll-button" onclick="enrollSubject(${subject.id})">Enroll Now</button>
+      `;
+      
+      // Load staff for this subject
+      loadStaffForSubject(subject.id);
+      
+      return card;
+    }
+    
+    function loadStaffForSubject(subjectId) {
+      fetch(`http://127.0.0.1:5000/staff`)
+        .then(r => r.json())
+        .then(staffList => {
+          const selector = document.querySelector(`.staff-select-${subjectId}`);
+          if (!selector) return;
+          
+          // Find staff who teach this subject
+          staffList.forEach(staff => {
+            if (staff.subjects && staff.subjects.includes(subjectId)) {
+              const opt = document.createElement('option');
+              opt.value = staff.id;
+              opt.textContent = `${staff.name} - ${staff.experience}`;
+              opt.dataset.experience = staff.experience;
+              selector.appendChild(opt);
+            }
+          });
+          
+          // Add change event to show experience
+          selector.addEventListener('change', function() {
+            const expDiv = document.getElementById(`exp-${subjectId}`);
+            if (this.value) {
+              const selected = this.options[this.selectedIndex];
+              expDiv.textContent = `📋 ${selected.dataset.experience}`;
+            } else {
+              expDiv.textContent = '';
+            }
+          });
+        });
+    }
+  </script>
+</body>
+</html>
+    .enroll-button.enrolled {
+      background: #27ae60;
+      cursor: default;
+    }
+    
+    .enroll-button.enrolled:hover {
+      background: #229954;
+      transform: none;
+    }
+    
+    body.dark .department-header h3 {
+      color: #ecf0f1;
+    }
+    
+    body.dark .subject-card {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+    }
+    
+    body.dark .subject-name {
+      color: #ecf0f1;
+    }
+    
+    body.dark .detail-box {
+      background: rgba(50, 50, 80, 0.7);
+      color: #ecf0f1;
+    }
+    
+    body.dark .detail-value {
+      color: #ecf0f1;
+    }
+    
+    body.dark .staff-selector label {
+      color: #ecf0f1;
+    }
+    
+    body.dark .staff-selector select {
+      background: #2a2a4a;
+      color: #ecf0f1;
+      border-color: #444;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎓 Student–Staff Portal</h1>
+    <nav>
+      <a href="index.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="staff_profiles.html">Staff Profiles</a>
+      <a href="notes.html">Notes</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="#" id="modeToggle">🌙</a>
+      <a href="#" id="logoutLink" style="display:none;">Logout</a>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <div class="subject-hero">
+      <h2>📚 Course Selection</h2>
+      <p>Browse subjects by department and select your preferred instructors</p>
+    </div>
+    <div id="subjectList"></div>
+  </div>
+  
+  <footer>&copy; 2026 College Portal. All Rights Reserved.</footer>
+  
+  <script>
+    if(!localStorage.getItem('student_id')){
+      alert('Please login to select subjects');
+      window.location.href='index.html';
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - College Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🎓 Student–Staff Portal</h1>
+    <nav>
+      <a href="index.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="staff_profiles.html">Staff Profiles</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="notes.html">Notes</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="#" id="modeToggle">🌙</a>
+      <a href="#" id="logoutLink" style="display:none;">Logout</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <h2>Welcome to the Academic Selection Portal</h2>
+    <p>Choose your staff, subjects, and access resources easily.</p>
+    <div style="margin-top:20px;">
+      <a href="index.html" class="btn-primary">Login to Your Account</a>
+      <a href="register.html" class="btn-secondary">Create New Account</a>
+    </div>
+  </section>
+  <section class="about container">
+    <h2>About This Portal</h2>
+    <p>This project demonstrates a full-stack student-staff management and subject selection system for an engineering college. Students can register, login, choose subjects, pick staff based on profiles, leave feedback, and access notes. Staff members maintain their profiles and subjects taught.</p>
+    <p>The interface is responsive, includes a dark mode toggle, search and filter features, and is built with HTML/CSS/JS on the front end with a Python Flask backend and SQLite database.</p>
+    
+    <h3>Quick Start Workflow</h3>
+    <ol>
+      <li><strong>New User?</strong> <a href="register.html">Create Account</a></li>
+      <li><strong>Existing User?</strong> <a href="index.html">Login</a></li>
+      <li><strong>Browse Subjects</strong> – view all departments and available subjects</li>
+      <li><strong>Select Staff</strong> – choose instructor for each subject</li>
+      <li><strong>Track Credits</strong> – see your total workload on dashboard</li>
+      <li><strong>Access Resources</strong> – view notes and leave feedback anytime</li>
+    </ol>
+    
+    <h3>Key Features</h3>
+    <ul>
+      <li>✅ Student registration & authentication with password reset</li>
+      <li>✅ Dashboard with credit tracking and enrollment management</li>
+      <li>✅ Department-wise subject browsing with credit information</li>
+      <li>✅ Staff profile search & selection with detailed profiles</li>
+      <li>✅ Feedback system for student-staff interaction</li>
+      <li>✅ Notes upload/view per subject with timestamps</li>
+      <li>✅ Dark mode & mobile-friendly responsive layout</li>
+      <li>✅ Secure password reset functionality</li>
+      <li>✅ Real-time subject enrollment tracking</li>
+      <li>✅ Intuitive user experience with smooth animations</li>
+    </ul>
+    
+    <h3>Portal Benefits</h3>
+    <p><strong>For Students:</strong></p>
+    <ul>
+      <li>Easily browse and select subjects aligned with academic interests</li>
+      <li>View staff credentials and select preferred instructors</li>
+      <li>Track credit load and manage workload effectively</li>
+      <li>Access course materials and notes in one place</li>
+      <li>Provide constructive feedback to improve teaching quality</li>
+    </ul>
+    
+    <p><strong>For Administration:</strong></p>
+    <ul>
+      <li>Monitor student enrollment patterns and preferences</li>
+      <li>Optimize staff-subject assignments based on student feedback</li>
+      <li>Manage academic workflows efficiently</li>
+      <li>Generate reports on course popularity and staff performance</li>
+      <li>Reduce administrative overhead with digital management</li>
+    </ul>
+    
+    <h3>Technology Stack</h3>
+    <ul>
+      <li><strong>Frontend:</strong> HTML5, CSS3 (with animations & gradients), Vanilla JavaScript</li>
+      <li><strong>Backend:</strong> Python Flask with SQLAlchemy ORM</li>
+      <li><strong>Database:</strong> SQLite with normalized schema (7 tables)</li>
+      <li><strong>Architecture:</strong> RESTful API with 11+ endpoints</li>
+      <li><strong>Security:</strong> CORS enabled, password hashing, JWT-ready</li>
+    </ul>
+    
+    <h3>Contact & Support</h3>
+    <p>For any queries, email <a href="mailto:support@collegeportal.edu">support@collegeportal.edu</a> or call <strong>+1-800-COLLEGE</strong>.</p>
+  </section>
+  
+  <section class="container">
+    <h2>Department Credits Summary</h2>
+    <div id="deptCredits">Loading...</div>
+  </section>
+  
+  <div class="carousel" id="carousel">
+    <div class="slide active" style="--bg1: #667eea; --bg2: #764ba2;"><span>📋 Select from multiple staff based on profiles</span></div>
+    <div class="slide" style="--bg1: #4facfe; --bg2: #00f2fe;"><span>📚 Browse subjects by department with credit info</span></div>
+    <div class="slide" style="--bg1: #ff9800; --bg2: #ff6b6b;"><span>✍️ Give feedback & access notes quickly</span></div>
+    <div class="slide" style="--bg1: #8e44ad; --bg2: #3498db;"><span>📊 Track your credit tally on dashboard</span></div>
+    <div class="slide" style="--bg1: #e74c3c; --bg2: #c0392b;"><span>📱 Responsive design for mobiles & tablets</span></div>
+  </div>
+  
+  <footer>&copy; 2026 College Portal. All Rights Reserved. | Built with ❤️ for Academic Excellence</footer>
+  
+  <script>
+    // fetch all subjects and summarize credits by department
+    fetch('http://127.0.0.1:5000/subjects')
+      .then(r=>r.json())
+      .then(list=>{
+        const map = {};
+        list.forEach(s=>{
+          map[s.department] = (map[s.department]||0)+s.credits;
+        });
+        let html = '<table class="table"><tr><th>Department</th><th>Total Credits</th></tr>';
+        for(const d in map){
+          html += `<tr><td>${d}</td><td>${map[d]}</td></tr>`;
+        }
+        html += '</table>';
+        document.getElementById('deptCredits').innerHTML = html;
+      });
+    
+    // simple slideshow
+    const slides = document.querySelectorAll('#carousel .slide');
+    let current = 0;
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 3000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - College Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-header {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .dashboard-header h3 {
+      color: #fff;
+      margin: 0.5rem 0;
+      font-size: 1.3rem;
+    }
+    
+    .stat-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stat-box {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border-top: 4px solid #667eea;
+    }
+    
+    .stat-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    
+    .stat-box .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #667eea;
+      margin: 1rem 0;
+    }
+    
+    .stat-box .stat-label {
+      color: #2c3e50;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .enrollments-section h3 {
+      color: #2c3e50;
+      margin: 2rem 0 1.5rem 0;
+      font-size: 1.5rem;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 0.5rem;
+    }
+    
+    .enrollment-card {
+      background: linear-gradient(135deg, #fff5f7 0%, #f0f4ff 100%);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid #667eea;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    
+    .enrollment-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    
+    .enrollment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    
+    .subject-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+    
+    .staff-department {
+      font-size: 0.85rem;
+      color: #667eea;
+      font-weight: 600;
+    }
+    
+    .enrollment-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .detail-item {
+      background: rgba(255,255,255,0.7);
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    
+    .detail-label {
+      font-size: 0.8rem;
+      color: #666;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .detail-value {
+      font-size: 1.1rem;
+      color: #2c3e50;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    
+    .no-enrollments {
+      text-align: center;
+      padding: 3rem;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 12px;
+      color: #666;
+    }
+    
+    .action-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+    
+    .action-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    body.dark .stat-box {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+      color: #ecf0f1;
+    }
+    
+    body.dark .stat-label {
+      color: #ecf0f1;
+    }
+    
+    body.dark .enrollment-card {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+      color: #ecf0f1;
+    }
+    
+    body.dark .subject-name {
+      color: #ecf0f1;
+    }
+    
+    body.dark .detail-item {
+      background: rgba(50, 50, 80, 0.7);
+      color: #ecf0f1;
+    }
+    
+    body.dark .detail-value {
+      color: #ecf0f1;
+    }
+    
+    body.dark .no-enrollments {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+      color: #aaa;
+    }
+    
+    body.dark .enrollments-section h3 {
+      color: #ecf0f1;
+      border-bottom-color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎓 Student–Staff Portal</h1>
+    <nav>
+      <a href="index.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="staff_profiles.html">Staff Profiles</a>
+      <a href="notes.html">Notes</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="#" id="modeToggle">🌙</a>
+      <a href="#" id="logoutLink" style="display:none;">Logout</a>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <div class="dashboard-header">
+      <h2>My Academic Dashboard</h2>
+      <h3 id="studentName">Loading...</h3>
+      <p>Track your enrolled subjects, credits, and academic progress</p>
+    </div>
+    
+    <div class="stat-boxes">
+      <div class="stat-box">
+        <div class="stat-label">📚 Enrolled Subjects</div>
+        <div class="stat-value" id="totalSubjects">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">📊 Total Credits</div>
+        <div class="stat-value" id="totalCredits">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">👨‍🏫 Instructors Assigned</div>
+        <div class="stat-value" id="totalStaff">0</div>
+      </div>
+    </div>
+    
+    <div class="enrollments-section">
+      <h3>Your Current Enrollments</h3>
+      <div id="enrollmentInfo">
+        <div class="no-enrollments">
+          <p style="font-size: 1.1rem; margin-bottom: 1rem;">📖 No enrolled subjects yet</p>
+          <p>Select subjects from the <a href="subjects.html" style="color: #667eea; font-weight: 600;">Subjects</a> page to get started</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <footer>&copy; 2026 College Portal. All Rights Reserved.</footer>
+  
+  <script>
+    if(!localStorage.getItem('student_id')){
+      alert('Please login first');
+      window.location.href='index.html';
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Profiles - College Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .staff-hero {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .search-box {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .search-box:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    
+    .staff-card {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border-top: 5px solid #667eea;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .staff-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .staff-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .staff-info-section {
+      background: rgba(255,255,255,0.7);
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    
+    .info-label {
+      font-weight: 600;
+      color: #667eea;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: block;
+    }
+    
+    .info-value {
+      color: #2c3e50;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    
+    .subjects-taught {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+    
+    .subjects-label {
+      font-weight: 600;
+      color: #667eea;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+    
+    .subject-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin: 2px;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 12px;
+      color: #666;
+    }
+    
+    body.dark .search-box {
+      background: #2a2a4a;
+      color: #ecf0f1;
+      border-color: #444;
+    }
+    
+    body.dark .staff-card {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+    }
+    
+    body.dark .staff-name {
+      color: #ecf0f1;
+    }
+    
+    body.dark .staff-info-section {
+      background: rgba(50, 50, 80, 0.7);
+    }
+    
+    body.dark .info-value {
+      color: #ecf0f1;
+    }
+    
+    body.dark .subjects-taught {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    }
+    
+    body.dark .no-results {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎓 Student–Staff Portal</h1>
+    <nav>
+      <a href="index.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="staff_profiles.html">Staff Profiles</a>
+      <a href="notes.html">Notes</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="#" id="modeToggle">🌙</a>
+      <a href="#" id="logoutLink" style="display:none;">Logout</a>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <div class="staff-hero">
+      <h2>👨‍🏫 Faculty & Instructors</h2>
+      <p>Discover our experienced teaching staff and their expertise</p>
+    </div>
+    <div id="staffList"></div>
+  </div>
+  
+  <footer>&copy; 2026 College Portal. All Rights Reserved.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

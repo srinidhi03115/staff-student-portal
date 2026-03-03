@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - College Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .register-container {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 2.5rem;
+      margin: 1rem;
+      animation: fadeIn 0.6s ease;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: #2c3e50;
+      font-size: 2rem;
+    }
+    
+    .portal-tagline {
+      text-align: center;
+      color: #667eea;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+    
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .form-group label {
+      color: #2c3e50;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .form-group input {
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .register-btn {
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .register-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+    }
+    
+    .register-btn:active {
+      transform: translateY(-1px);
+    }
+    
+    .register-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e0e0e0;
+    }
+    
+    .register-links a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+    
+    .register-links a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+    
+    .info-box {
+      background: rgba(102, 126, 234, 0.1);
+      border-left: 4px solid #667eea;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #2c3e50;
+    }
+    
+    .info-box strong {
+      color: #667eea;
+    }
+    
+    header {
+      display: none;
+    }
+    
+    nav {
+      display: none;
+    }
+    
+    footer {
+      display: none;
+    }
+    
+    body.dark .register-container {
+      background: rgba(30, 30, 50, 0.95);
+    }
+    
+    body.dark .register-container h2 {
+      color: #ecf0f1;
+    }
+    
+    body.dark .portal-tagline {
+      color: #9db8ff;
+    }
+    
+    body.dark .form-group label {
+      color: #ecf0f1;
+    }
+    
+    body.dark .form-group input {
+      background: #2a2a4a;
+      color: #ecf0f1;
+      border-color: #444;
+    }
+    
+    body.dark .form-group input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+    }
+    
+    body.dark .register-links {
+      border-top-color: #444;
+    }
+    
+    body.dark .register-links a {
+      color: #9db8ff;
+    }
+    
+    body.dark .info-box {
+      background: rgba(102, 126, 234, 0.15);
+      color: #ecf0f1;
+      border-left-color: #9db8ff;
+    }
+    
+    .mode-toggle {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .mode-toggle:hover {
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <button class="mode-toggle" id="modeToggle">🌙</button>
+  
+  <div class="register-container">
+    <h2>🎓 Create Account</h2>
+    <p class="portal-tagline">STUDENT-STAFF PORTAL</p>
+    
+    <form class="register-form" id="registerForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Create a strong password" required>
+      </div>
+      <button type="submit" class="register-btn">Create Account</button>
+    </form>
+    
+    <div class="register-links">
+      <p style="margin: 0; color: #666;">Already have an account? <a href="index.html">Login here</a></p>
+      <a href="home.html">Visit Portal Information</a>
+    </div>
+    
+    <div class="info-box">
+      <strong>✨ Get Started:</strong><br>
+      Sign up with your email and create a password. Then explore subjects, select instructors, and manage your academic journey!
+    </div>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>

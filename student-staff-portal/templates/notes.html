@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes - College Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .notes-hero {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .notes-controls {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: end;
+    }
+    
+    .notes-controls select {
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .notes-controls select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .notes-controls button {
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .notes-controls button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    
+    .notes-section {
+      margin-bottom: 2rem;
+    }
+    
+    .notes-section h3 {
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 0.5rem;
+    }
+    
+    .note-item {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      border-left: 5px solid #667eea;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    
+    .note-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    
+    .note-timestamp {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .note-content {
+      color: #2c3e50;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    
+    .add-note-section {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    
+    .add-note-section h3 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      border: none;
+      padding-bottom: 0;
+    }
+    
+    .add-note-section textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+    }
+    
+    .add-note-section textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .add-note-section button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .add-note-section button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    
+    .no-notes {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 10px;
+      color: #666;
+    }
+    
+    body.dark .notes-controls {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+    }
+    
+    body.dark .notes-controls select {
+      background: #2a2a4a;
+      color: #ecf0f1;
+      border-color: #444;
+    }
+    
+    body.dark .note-item {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+    }
+    
+    body.dark .note-content {
+      color: #ecf0f1;
+    }
+    
+    body.dark .note-timestamp {
+      color: #aaa;
+    }
+    
+    body.dark .add-note-section {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+    }
+    
+    body.dark .add-note-section textarea {
+      background: #2a2a4a;
+      color: #ecf0f1;
+      border-color: #444;
+    }
+    
+    body.dark .no-notes {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+      color: #aaa;
+    }
+    
+    @media (max-width: 768px) {
+      .notes-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎓 Student–Staff Portal</h1>
+    <nav>
+      <a href="index.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="staff_profiles.html">Staff Profiles</a>
+      <a href="notes.html">Notes</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="#" id="modeToggle">🌙</a>
+      <a href="#" id="logoutLink" style="display:none;">Logout</a>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <div class="notes-hero">
+      <h2>📖 Study Notes & Resources</h2>
+      <p>Access course materials and study notes for your enrolled subjects</p>
+    </div>
+    
+    <div class="notes-controls">
+      <select id="noteSubject">
+        <option value="">-- Select a Subject --</option>
+      </select>
+      <button id="loadNotes">Load Notes</button>
+    </div>
+    
+    <div class="notes-section">
+      <h3>📝 Notes for Selected Subject</h3>
+      <div id="notesList">
+        <div class="no-notes">Select a subject above to view notes</div>
+      </div>
+    </div>
+    
+    <div class="add-note-section">
+      <h3>✍️ Add a New Note</h3>
+      <textarea id="noteContent" placeholder="Write your notes here..." rows="5"></textarea>
+      <button id="saveNote">Save Note</button>
+    </div>
+  </div>
+  
+  <footer>&copy; 2026 College Portal. All Rights Reserved.</footer>
+  
+  <script>
+    if(!localStorage.getItem('student_id')){
+      alert('Please login to access notes');
+      window.location.href='index.html';
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
+    }
+  </script>
+  <footer>&copy; 2026 College Portal</footer>
+  <script src="app.js"></script>
+</body>
+</html>

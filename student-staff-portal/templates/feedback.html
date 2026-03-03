@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback - College Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .feedback-hero {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .feedback-form-container {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group select,
+    .form-group textarea {
+      resize: vertical;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .submit-button {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .submit-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    
+    .submit-button:active {
+      transform: translateY(-1px);
+    }
+    
+    .feedback-info {
+      background: rgba(102, 126, 234, 0.1);
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+    }
+    
+    .feedback-info p {
+      margin: 0.5rem 0;
+      line-height: 1.6;
+    }
+    
+    body.dark .feedback-form-container {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+    }
+    
+    body.dark .form-group label {
+      color: #ecf0f1;
+    }
+    
+    body.dark .form-group input,
+    body.dark .form-group select,
+    body.dark .form-group textarea {
+      background: #2a2a4a;
+      color: #ecf0f1;
+      border-color: #444;
+    }
+    
+    body.dark .feedback-info {
+      background: rgba(102, 126, 234, 0.15);
+      color: #ecf0f1;
+      border-left-color: #9db8ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎓 Student–Staff Portal</h1>
+    <nav>
+      <a href="index.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="staff_profiles.html">Staff Profiles</a>
+      <a href="notes.html">Notes</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="#" id="modeToggle">🌙</a>
+      <a href="#" id="logoutLink" style="display:none;">Logout</a>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <div class="feedback-hero">
+      <h2>💬 Staff Feedback Form</h2>
+      <p>Share your constructive feedback to help improve teaching quality</p>
+    </div>
+    
+    <div class="feedback-form-container">
+      <div class="feedback-info">
+        <p><strong>✨ Your feedback matters!</strong></p>
+        <p>Help us identify strengths and areas for improvement. Your honest feedback is valuable for staff development.</p>
+      </div>
+      
+      <form id="feedbackForm">
+        <input type="hidden" id="student_id">
+        
+        <div class="form-group">
+          <label for="staff_id">Select Instructor *</label>
+          <select id="staff_id" required>
+            <option value="">-- Choose an instructor --</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="comment">Your Feedback *</label>
+          <textarea 
+            id="comment" 
+            placeholder="Share your thoughts about the instructor, teaching methods, course delivery, and overall experience..." 
+            rows="6"
+            required></textarea>
+        </div>
+        
+        <button type="submit" class="submit-button">Submit Feedback</button>
+      </form>
+    </div>
+  </div>
+  
+  <footer>&copy; 2026 College Portal. All Rights Reserved.</footer>
+  
+  <script>
+    if(!localStorage.getItem('student_id')){
+      alert('Please login to submit feedback');
+      window.location.href='index.html';
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
+</body>
+</html>
